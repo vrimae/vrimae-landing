@@ -1,0 +1,150 @@
+import { useEffect, useState } from 'react';
+import { ArrowRight, BarChart2, Briefcase, Zap, Shield, Globe, Star } from 'lucide-react';
+import Logo from './components/Logo';
+import './index.css';
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="landing-page">
+      {/* Navbar */}
+      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+        <div className="nav-container">
+          <div className="nav-logo">
+            <Logo width={36} height={32} />
+            <span className="logo-text">Vrimae</span>
+          </div>
+          <div className="nav-links">
+            <a href="#features">Fitur</a>
+            <a href="#products">Produk</a>
+            <a href="#contact">Kontak</a>
+          </div>
+          <div className="nav-actions">
+            <a href="https://matcha-saas.vercel.app" className="btn btn-outline">Masuk</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="hero-background">
+          <div className="glow glow-1"></div>
+          <div className="glow glow-2"></div>
+        </div>
+        <div className="hero-content">
+          <div className="badge">
+            <Star className="icon-small" />
+            <span>Platform Manajemen & Analitik Terpadu</span>
+          </div>
+          <h1 className="hero-title">
+            Masa Depan Bisnis Anda <br />
+            <span className="text-gradient">Dimulai di Sini.</span>
+          </h1>
+          <p className="hero-subtitle">
+            Vrimae menghadirkan ekosistem perangkat lunak pintar untuk mengelola operasional harian dan menganalisis performa data secara real-time.
+          </p>
+          <div className="hero-cta">
+            <a href="https://matcha-saas.vercel.app" className="btn btn-primary btn-large group">
+              <Briefcase className="icon-medium" />
+              Vrimae Dashboard
+              <ArrowRight className="icon-arrow group-hover" />
+            </a>
+            <a href="https://matcha-saas-cabang2.vercel.app" className="btn btn-glass btn-large group">
+              <BarChart2 className="icon-medium" />
+              Vrimae Analitik Pro
+              <ArrowRight className="icon-arrow group-hover" />
+            </a>
+          </div>
+        </div>
+        
+        {/* Dashboard Mockup / Illustration */}
+        <div className="hero-mockup-container">
+          <div className="mockup-window">
+            <div className="mockup-header">
+              <div className="dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div className="mockup-body">
+              <div className="mockup-sidebar"></div>
+              <div className="mockup-content">
+                <div className="mockup-cards">
+                  <div className="m-card skeleton pulse"></div>
+                  <div className="m-card skeleton pulse" style={{animationDelay: '0.2s'}}></div>
+                  <div className="m-card skeleton pulse" style={{animationDelay: '0.4s'}}></div>
+                </div>
+                <div className="mockup-chart skeleton pulse" style={{animationDelay: '0.6s'}}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="features">
+        <div className="section-header">
+          <h2>Mengapa Memilih Vrimae?</h2>
+          <p>Dirancang khusus untuk skalabilitas dan kemudahan penggunaan di berbagai perangkat.</p>
+        </div>
+        
+        <div className="features-grid">
+          <div className="feature-card">
+            <div className="feature-icon"><Zap /></div>
+            <h3>Performa Tinggi</h3>
+            <p>Arsitektur modern yang memastikan sistem Anda berjalan cepat tanpa hambatan setiap saat.</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon"><Shield /></div>
+            <h3>Keamanan Data</h3>
+            <p>Data bisnis dan pelanggan Anda dilindungi dengan enkripsi tingkat lanjut dan infrastruktur aman.</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon"><Globe /></div>
+            <h3>Akses Global</h3>
+            <p>Pantau bisnis Anda dari mana saja, kapan saja, melalui perangkat desktop maupun mobile.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <div className="nav-logo">
+              <Logo width={32} height={28} />
+              <span className="logo-text">Vrimae</span>
+            </div>
+            <p>Memberdayakan bisnis melalui teknologi pintar.</p>
+          </div>
+          <div className="footer-links">
+            <div className="link-group">
+              <h4>Produk</h4>
+              <a href="https://matcha-saas.vercel.app">Dashboard Utama</a>
+              <a href="https://matcha-saas-cabang2.vercel.app">Analitik Pro</a>
+            </div>
+            <div className="link-group">
+              <h4>Perusahaan</h4>
+              <a href="#">Tentang Kami</a>
+              <a href="#">Karir</a>
+              <a href="#">Kontak</a>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} Vrimae. Seluruh hak cipta dilindungi.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
