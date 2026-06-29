@@ -5,6 +5,7 @@ import './index.css';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [waMessage, setWaMessage] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -201,12 +202,27 @@ function App() {
         <div className="contact-box">
           <div className="contact-content">
             <h2>Butuh Bantuan Lebih Lanjut?</h2>
-            <p>Hubungi Customer Service kami secara langsung melalui WhatsApp. Kami siap menjawab pertanyaan Anda dan membantu proses aktivasi akun Anda sekarang juga.</p>
+            <p>Tuliskan pertanyaan atau kebutuhan Anda di bawah ini, dan kami akan langsung merespons melalui WhatsApp.</p>
+            
+            <div className="wa-form">
+              <textarea 
+                className="wa-input" 
+                placeholder="Halo admin, saya ingin bertanya tentang paket langganan..."
+                value={waMessage}
+                onChange={(e) => setWaMessage(e.target.value)}
+                rows={3}
+              ></textarea>
+              <a 
+                href={`https://wa.me/6285656808305?text=${encodeURIComponent(waMessage || 'Halo admin Vrimae, saya ingin bertanya lebih lanjut tentang layanan Anda.')}`} 
+                target="_blank" 
+                rel="noreferrer" 
+                className="btn btn-whatsapp btn-large group"
+              >
+                <MessageCircle className="icon-medium" />
+                Kirim via WhatsApp
+              </a>
+            </div>
           </div>
-          <a href="https://wa.me/6285656808305" target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-large group">
-            <MessageCircle className="icon-medium" />
-            WhatsApp (+62 856-5680-8305)
-          </a>
         </div>
       </section>
 
