@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, BarChart2, Briefcase, Zap, Shield, Globe, Star } from 'lucide-react';
+import { ArrowRight, BarChart2, Briefcase, Zap, Shield, Globe, Star, MessageCircle } from 'lucide-react';
 import Logo from './components/Logo';
 import './index.css';
 
@@ -170,7 +170,43 @@ function App() {
             </div>
           </div>
           
-          <a href="#contact" className="btn btn-primary" style={{width: '100%', marginTop: '2rem'}}>Mulai Berlangganan Sekarang</a>
+          <a href="https://wa.me/6285656808305" target="_blank" rel="noreferrer" className="btn btn-primary" style={{width: '100%', marginTop: '2rem'}}>Mulai Berlangganan Sekarang</a>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="features">
+        <div className="section-header">
+          <h2>Tanya Jawab (FAQ)</h2>
+          <p>Pertanyaan yang sering diajukan seputar layanan Vrimae.</p>
+        </div>
+        <div className="faq-container">
+          <details className="faq-item">
+            <summary>Apakah ada batasan perangkat untuk menggunakan Vrimae?</summary>
+            <div className="faq-content">Tidak ada batasan perangkat. Anda dapat mengakses Vrimae dari PC, laptop, tablet, maupun smartphone kapan saja karena berbasis web.</div>
+          </details>
+          <details className="faq-item">
+            <summary>Bagaimana jika saya mengalami kendala teknis?</summary>
+            <div className="faq-content">Tim support kami siap membantu Anda. Karena Anda mendapatkan bebas biaya maintenance seumur hidup, segala perbaikan bug atau error pada aplikasi akan ditangani oleh kami tanpa biaya tambahan.</div>
+          </details>
+          <details className="faq-item">
+            <summary>Apakah data bisnis saya aman?</summary>
+            <div className="faq-content">Sangat aman. Kami menggunakan sistem cloud dengan enkripsi tingkat lanjut untuk memastikan kerahasiaan data Anda terlindungi.</div>
+          </details>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="contact-section">
+        <div className="contact-box">
+          <div className="contact-content">
+            <h2>Butuh Bantuan Lebih Lanjut?</h2>
+            <p>Hubungi Customer Service kami secara langsung melalui WhatsApp. Kami siap menjawab pertanyaan Anda dan membantu proses aktivasi akun Anda sekarang juga.</p>
+          </div>
+          <a href="https://wa.me/6285656808305" target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-large group">
+            <MessageCircle className="icon-medium" />
+            WhatsApp (+62 856-5680-8305)
+          </a>
         </div>
       </section>
 
