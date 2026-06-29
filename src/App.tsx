@@ -26,6 +26,7 @@ function App() {
           <div className="nav-links">
             <a href="#features">Fitur</a>
             <a href="#products">Produk</a>
+            <a href="#pricing">Biaya</a>
             <a href="#contact">Kontak</a>
           </div>
           <div className="nav-actions">
@@ -130,6 +131,46 @@ function App() {
             <h3>Akses Global</h3>
             <p>Pantau bisnis Anda dari mana saja, kapan saja, melalui perangkat desktop maupun mobile.</p>
           </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="pricing features">
+        <div className="section-header">
+          <h2>Transparan & Terjangkau</h2>
+          <p>Investasi cerdas untuk kemajuan bisnis Anda tanpa biaya tersembunyi.</p>
+        </div>
+        
+        <div className="pricing-card">
+          <div className="pricing-header">
+            <h3>Paket Lengkap</h3>
+            <div className="price">
+              <span className="currency">Rp</span>
+              <span className="amount">100</span>
+              <span className="period">rb / bulan</span>
+            </div>
+          </div>
+          
+          <div className="pricing-features">
+            <div className="p-feature">
+              <span className="check-icon">✓</span>
+              <span>Akses penuh ke semua fitur Vrimae</span>
+            </div>
+            <div className="p-feature">
+              <span className="check-icon">✓</span>
+              <span><strong>Biaya aktivasi awal:</strong> Rp 300.000 (Hanya bayar 1x)</span>
+            </div>
+            <div className="p-feature">
+              <span className="check-icon">✓</span>
+              <span><strong>Bebas biaya maintenance</strong> aplikasi seumur hidup</span>
+            </div>
+            <div className="p-feature">
+              <span className="check-icon">✓</span>
+              <span>Tanpa tambahan biaya terselubung lagi</span>
+            </div>
+          </div>
+          
+          <a href="#contact" className="btn btn-primary" style={{width: '100%', marginTop: '2rem'}}>Mulai Berlangganan Sekarang</a>
         </div>
       </section>
 
