@@ -53,14 +53,9 @@ function App() {
             Vrimae menghadirkan ekosistem perangkat lunak pintar untuk mengelola operasional harian dan menganalisis performa data secara real-time.
           </p>
           <div className="hero-cta">
-            <a href="https://matcha-saas.vercel.app" className="btn btn-primary btn-large group">
+            <a href="#products" className="btn btn-primary btn-large group">
               <Briefcase className="icon-medium" />
-              Vrimae Dashboard
-              <ArrowRight className="icon-arrow group-hover" />
-            </a>
-            <a href="https://matcha-saas-cabang2.vercel.app" className="btn btn-glass btn-large group">
-              <BarChart2 className="icon-medium" />
-              Vrimae Analitik Pro
+              Lihat Daftar Produk
               <ArrowRight className="icon-arrow group-hover" />
             </a>
           </div>
@@ -89,8 +84,31 @@ function App() {
         </div>
       </section>
 
+      {/* Products Section */}
+      <section id="products" className="features">
+        <div className="section-header">
+          <h2>Daftar Produk Vrimae</h2>
+          <p>Pilih solusi perangkat lunak yang paling sesuai dengan kebutuhan bisnis Anda.</p>
+        </div>
+        
+        <div className="features-grid">
+          <div className="feature-card">
+            <div className="feature-icon"><Briefcase /></div>
+            <h3>Sistem POS & Kasir</h3>
+            <p>Kelola transaksi, inventaris, dan operasional harian bisnis Anda dengan mudah dan cepat.</p>
+            <a href="https://matcha-saas.vercel.app" className="btn btn-primary" style={{marginTop: '1.5rem', width: '100%'}}>Buka Sistem Kasir</a>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon"><BarChart2 /></div>
+            <h3>Pusat Analitik Data</h3>
+            <p>Pantau performa penjualan, tren, dan data statistik bisnis Anda secara real-time dan mendalam.</p>
+            <a href="https://matcha-saas-cabang2.vercel.app" className="btn btn-primary" style={{marginTop: '1.5rem', width: '100%'}}>Buka Pusat Analitik</a>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
-      <section id="features" className="features">
+      <section id="features" className="features" style={{paddingTop: '2rem'}}>
         <div className="section-header">
           <h2>Mengapa Memilih Vrimae?</h2>
           <p>Dirancang khusus untuk skalabilitas dan kemudahan penggunaan di berbagai perangkat.</p>
