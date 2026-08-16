@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import ReviewSection from '../components/ReviewSection';
 import DomainSearch from '../components/DomainSearch';
 import VisualGallery from '../components/VisualGallery';
+import Wix3DShowcase from '../components/Wix3DShowcase';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // Animation variants
@@ -67,6 +68,8 @@ export default function Home() {
           <HeroMockup />
         </motion.div>
       </section>
+
+      <Wix3DShowcase />
 
       {/* About / Introduction Section */}
       <motion.section 
