@@ -33,8 +33,6 @@ export default function Home() {
       <section className="hero" style={{ paddingTop: 'var(--space-xl)', paddingBottom: 'var(--space-lg)' }}>
         <div className="hero-background">
           <FloatingBubbles />
-          <div className="glow glow-1"></div>
-          <div className="glow glow-2"></div>
         </div>
         <motion.div 
           className="hero-content"
