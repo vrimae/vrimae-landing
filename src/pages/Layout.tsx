@@ -27,12 +27,7 @@ export default function Layout() {
 
   return (
     <div className="landing-page">
-      {/* Liquid Glass Animated Background */}
-      <div className="liquid-bg">
-        <div className="liquid-blob blob-1"></div>
-        <div className="liquid-blob blob-2"></div>
-        <div className="liquid-blob blob-3"></div>
-      </div>
+
 
       {/* Navbar */}
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
