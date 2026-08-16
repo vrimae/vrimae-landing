@@ -12,6 +12,9 @@ const BUBBLES = [
   { id: 7, text: "Garansi pemeliharaan setelah rilis", top: "72%", left: "60%" },
   { id: 8, text: "Website lambat?", top: "75%", left: "88%" },
   { id: 9, text: "Butuh sistem ERP buatan lokal?", top: "82%", left: "10%" },
+  { id: 10, text: "Hosting super cepat", top: "10%", left: "20%" },
+  { id: 11, text: "Desain responsif mobile", top: "20%", left: "80%" },
+  { id: 12, text: "Manajemen stok otomatis", top: "85%", left: "35%" },
 ];
 
 export default function FloatingBubbles() {
@@ -26,11 +29,14 @@ export default function FloatingBubbles() {
   return (
     <div className="floating-bubbles-container">
       {BUBBLES.map((bubble, i) => {
-        // Create pseudo-random subtle movements based on index
-        const yOffset = (i % 2 === 0 ? 1 : -1) * (15 + (i * 2));
-        const xOffset = (i % 3 === 0 ? -1 : 1) * (10 + (i * 3));
-        const duration = 6 + (i % 4) * 1.5;
-        const delay = i * 0.2;
+        // Wider horizontal movement for left/right wandering
+        const xOffset = (i % 2 === 0 ? 1 : -1) * (150 + (i * 20)); 
+        // Slight vertical bobbing
+        const yOffset = (i % 3 === 0 ? -1 : 1) * (30 + (i * 5)); 
+        
+        // Slower, longer animation cycle so it feels calm
+        const duration = 12 + (i % 4) * 3; 
+        const delay = i * 0.5; // Staggered start times
 
         return (
           <motion.div
@@ -39,16 +45,16 @@ export default function FloatingBubbles() {
             style={{ top: bubble.top, left: bubble.left }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ 
-              opacity: 1, 
-              scale: 1,
-              y: [0, yOffset, 0],
-              x: [0, xOffset, 0]
+              opacity: [0, 1, 1, 0], // Fades in, stays visible, fades out
+              scale: [0.8, 1, 1, 0.8],
+              x: [0, xOffset, -xOffset * 0.5, 0], // Wanders left and right
+              y: [0, yOffset, -yOffset, 0] // Bobs up and down
             }}
             transition={{
-              opacity: { duration: 1, delay },
-              scale: { duration: 1, delay },
-              y: { duration, repeat: Infinity, ease: "easeInOut", delay },
-              x: { duration: duration + 1, repeat: Infinity, ease: "easeInOut", delay: delay + 0.5 }
+              duration: duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: delay
             }}
           >
             {bubble.text}
