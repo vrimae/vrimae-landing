@@ -1,5 +1,4 @@
 import { ArrowRight, Star, MessageCircle, Zap, HeartHandshake, Shield } from 'lucide-react';
-import HeroMockup from '../components/HeroMockup';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ReviewSection from '../components/ReviewSection';
@@ -59,15 +58,6 @@ export default function Home() {
               <ArrowRight className="icon-arrow group-hover" />
             </Link>
           </motion.div>
-        </motion.div>
-        
-        {/* Dashboard Mockup / Illustration */}
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <HeroMockup />
         </motion.div>
       </section>
 
