@@ -7,6 +7,9 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  /* Mask to fade out bubbles in the center (where the hero text is) */
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 35%, black 65%);
+  mask-image: radial-gradient(ellipse at center, transparent 35%, black 65%);
 }
 
 .floating-bubble {

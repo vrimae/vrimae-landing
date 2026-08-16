@@ -10,10 +10,10 @@ export const id = {
   },
   hero: {
     badge: "Software House & Custom Web Development",
-    title_1: "Solusi Perangkat Lunak & Website",
-    title_2: "Untuk Bisnis Anda.",
-    subtitle: "Vrimae menyediakan layanan pengembangan aplikasi kustom, sistem informasi, dan website profesional. Kami membantu perusahaan Anda beralih ke sistem digital dengan solusi perangkat lunak yang tepat guna, terukur, dan sesuai dengan kebutuhan operasional.",
-    consultation: "Jadwalkan Konsultasi"
+    title_1: "Bangun Website & Sistem",
+    title_2: "Tanpa Batasan Template.",
+    subtitle: "Kami menulis kode dari nol untuk menciptakan website performa tinggi dan software operasional kustom yang dirancang pas dengan cara kerja bisnis Anda. Cepat, fungsional, dan sepenuhnya milik Anda.",
+    consultation: "Mulai Diskusi Proyek"
   },
   home: {
     about_title: "Tentang Vrimae",
