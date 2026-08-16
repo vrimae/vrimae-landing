@@ -115,52 +115,7 @@ export default function HeroMockup() {
         </div>
       </div>
 
-      {/* Bottom Cards */}
-      <div className="bento-bottom">
-        <div className="bento-card bento-small-card">
-          <h3>{t('mockup.badge_1')}</h3>
-          <p>Desain khusus yang disesuaikan dengan identitas brand Anda, cepat dan memukau.</p>
-          <div className="bento-small-graphic">
-             <div className="mini-website-mockup" style={{ transform: 'scale(1.2) translateY(20px)', transformOrigin: 'top left' }}>
-                <div className="mw-header">
-                  <div className="mw-dot" style={{background: '#ef4444'}}></div>
-                  <div className="mw-dot" style={{background: '#f59e0b'}}></div>
-                  <div className="mw-dot" style={{background: '#10b981'}}></div>
-                </div>
-                <div className="mw-hero" style={{background: 'linear-gradient(135deg, #1e1b4b, #312e81)'}}>
-                  <div className="mw-title"></div>
-                  <div className="mw-sub"></div>
-                </div>
-             </div>
-          </div>
-        </div>
-        
-        <div className="bento-card bento-small-card">
-          <h3>{t('mockup.badge_2')}</h3>
-          <p>Kelola transaksi, inventori, dan analitik dalam satu dashboard terpadu.</p>
-          <div className="bento-small-graphic">
-             <div className="mini-pos-mockup" style={{ transform: 'scale(1.2) translateY(20px)', transformOrigin: 'top right' }}>
-                <div className="mw-header">
-                  <div className="mw-dot" style={{background: '#ef4444'}}></div>
-                  <div className="mw-dot" style={{background: '#f59e0b'}}></div>
-                  <div className="mw-dot" style={{background: '#10b981'}}></div>
-                </div>
-                <div className="mp-layout">
-                    <div className="mp-sidebar" style={{width: '30%'}}>
-                       <div className="mp-sb-item active"></div>
-                       <div className="mp-sb-item"></div>
-                    </div>
-                    <div className="mp-main">
-                       <div className="mp-grid" style={{gridTemplateColumns: '1fr'}}>
-                          <div className="mp-card" style={{height: '20px'}}></div>
-                          <div className="mp-card" style={{height: '20px'}}></div>
-                       </div>
-                    </div>
-                  </div>
-             </div>
-          </div>
-        </div>
-      </div>
+
 
     </div>
   );
