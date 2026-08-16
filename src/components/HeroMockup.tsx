@@ -1,4 +1,4 @@
-import { CheckCircle2, Layout } from 'lucide-react';
+
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -34,24 +34,7 @@ export default function HeroMockup() {
           <p className="bento-subtitle" style={{marginBottom: '1rem'}}>{t('mockup.subtitle')}</p>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '2rem' }} dangerouslySetInnerHTML={{ __html: t('mockup.desc').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
           
-          <div className="bento-features">
-            <div className="bento-badge">
-              <CheckCircle2 size={16} color="#10b981" />
-              <span>{t('mockup.badge_1')}</span>
-            </div>
-            <div className="bento-badge">
-              <CheckCircle2 size={16} color="#10b981" />
-              <span>{t('mockup.badge_2')}</span>
-            </div>
-            <div className="bento-badge">
-              <CheckCircle2 size={16} color="#10b981" />
-              <span>{t('mockup.badge_3')}</span>
-            </div>
-            <div className="bento-badge" style={{ marginTop: '0.5rem', borderColor: '#38bdf8' }}>
-              <Layout size={16} color="#38bdf8" />
-              <span style={{ color: '#38bdf8' }}>{t('mockup.badge_4')}</span>
-            </div>
-          </div>
+
         </div>
 
         {/* 3D Dual Mac Mockup */}
