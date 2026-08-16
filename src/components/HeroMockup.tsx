@@ -4,21 +4,12 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 export default function HeroMockup() {
   const [isIframe, setIsIframe] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const { t } = useLanguage();
-
   useEffect(() => {
     if (typeof window !== 'undefined') {
       if (window !== window.parent) {
         setIsIframe(true);
       }
-      
-      const checkMobile = () => {
-        setIsMobile(window.innerWidth < 768);
-      };
-      checkMobile();
-      window.addEventListener('resize', checkMobile);
-      return () => window.removeEventListener('resize', checkMobile);
     }
   }, []);
 
@@ -35,82 +26,6 @@ export default function HeroMockup() {
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '2rem' }} dangerouslySetInnerHTML={{ __html: t('mockup.desc').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
           
 
-        </div>
-
-        {/* 3D Dual Mac Mockup */}
-        <div className="mac-scene">
-          
-          {/* Mac 1 (Website) - Left */}
-          <div className="laptop-3d left">
-            <div className="laptop-base">
-              <div className="laptop-keyboard"></div>
-              <div className="laptop-trackpad"></div>
-            </div>
-            <div className="laptop-lid">
-              <div className="laptop-screen-inner">
-                {!isMobile ? (
-                  <iframe 
-                    className="mockup-iframe"
-                    src="/" 
-                    scrolling="no"
-                    style={{ background: '#f8fafc' }}
-                  />
-                ) : (
-                  <div className="mini-website-mockup" style={{ width: '100%', height: '100%', transform: 'scale(0.8)', transformOrigin: 'top left' }}>
-                    <div className="mw-header">
-                      <div className="mw-dot" style={{background: '#ef4444'}}></div>
-                      <div className="mw-dot" style={{background: '#f59e0b'}}></div>
-                      <div className="mw-dot" style={{background: '#10b981'}}></div>
-                    </div>
-                    <div className="mw-hero" style={{background: 'linear-gradient(135deg, #1e1b4b, #312e81)'}}>
-                      <div className="mw-title"></div>
-                      <div className="mw-sub"></div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Mac 2 (POS Dashboard) - Right */}
-          <div className="laptop-3d right">
-            <div className="laptop-base">
-              <div className="laptop-keyboard"></div>
-              <div className="laptop-trackpad"></div>
-            </div>
-            <div className="laptop-lid">
-              <div className="laptop-screen-inner">
-                {!isMobile ? (
-                  <iframe 
-                    className="mockup-iframe"
-                    src="https://matcha-saas-demo.vercel.app/" 
-                    scrolling="no"
-                    style={{ background: '#030014' }}
-                  />
-                ) : (
-                  <div className="mini-pos-mockup" style={{ width: '100%', height: '100%', transform: 'scale(0.8)', transformOrigin: 'top right' }}>
-                    <div className="mw-header">
-                      <div className="mw-dot" style={{background: '#ef4444'}}></div>
-                      <div className="mw-dot" style={{background: '#f59e0b'}}></div>
-                      <div className="mw-dot" style={{background: '#10b981'}}></div>
-                    </div>
-                    <div className="mp-layout">
-                        <div className="mp-sidebar" style={{width: '30%'}}>
-                           <div className="mp-sb-item active"></div>
-                           <div className="mp-sb-item"></div>
-                        </div>
-                        <div className="mp-main">
-                           <div className="mp-grid" style={{gridTemplateColumns: '1fr'}}>
-                              <div className="mp-card" style={{height: '20px'}}></div>
-                              <div className="mp-card" style={{height: '20px'}}></div>
-                           </div>
-                        </div>
-                      </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
 
         </div>
       </div>
