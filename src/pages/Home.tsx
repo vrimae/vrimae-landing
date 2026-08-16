@@ -6,6 +6,7 @@ import ReviewSection from '../components/ReviewSection';
 import DomainSearch from '../components/DomainSearch';
 import VisualGallery from '../components/VisualGallery';
 import Wix3DShowcase from '../components/Wix3DShowcase';
+import FloatingBubbles from '../components/FloatingBubbles';
 import { useLanguage } from '../contexts/LanguageContext';
 
 // Animation variants
@@ -32,6 +33,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero" style={{ paddingTop: 'var(--space-xl)', paddingBottom: 'var(--space-lg)' }}>
         <div className="hero-background">
+          <FloatingBubbles />
           <div className="glow glow-1"></div>
           <div className="glow glow-2"></div>
         </div>

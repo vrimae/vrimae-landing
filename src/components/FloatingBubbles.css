@@ -1,0 +1,40 @@
+.floating-bubbles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  will-change: transform;
+}
+
+.floating-bubble:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05) !important;
+  z-index: 10;
+}
+
+@media (max-width: 1024px) {
+  .floating-bubbles-container {
+    display: none; /* Hide on smaller screens to prevent clutter */
+  }
+}
