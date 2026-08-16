@@ -57,16 +57,16 @@ export default function FloatingBubbles() {
             style={{ top: bubble.top }}
             initial={{ opacity: 0, x: '100vw', scale: 0.8 }}
             animate={{ 
-              opacity: [0, 1, 1, 0], // Muncul perlahan, bertahan, lalu hilang perlahan
+              opacity: [0, 1, 1, 0], // Muncul perlahan, bertahan, lalu hilang perlahan di ujung
               scale: [0.8, 1, 1, 0.8],
-              x: ['100vw', '40vw', '-40vw', '-100vw'], // Jalan dari ujung kanan ke ujung kiri
-              y: [0, yOffset, -yOffset, 0] // Melayang naik turun sedikit
+              x: ['100vw', '-100vw'], // Bergerak lurus dari ujung kanan ke ujung kiri
+              y: [0, yOffset, -yOffset, 0] // Melayang naik turun dengan lembut
             }}
             transition={{
-              duration: duration,
-              repeat: Infinity,
-              ease: "linear", // Pergerakan mulus dan stabil
-              delay: delay
+              opacity: { duration: duration, repeat: Infinity, ease: "linear", delay: delay },
+              scale: { duration: duration, repeat: Infinity, ease: "linear", delay: delay },
+              x: { duration: duration, repeat: Infinity, ease: "linear", delay: delay }, // Linear agar konstan jalannya
+              y: { duration: duration * 0.6, repeat: Infinity, ease: "easeInOut", delay: delay } // y-axis bisa easeInOut
             }}
           >
             {bubble.text}
