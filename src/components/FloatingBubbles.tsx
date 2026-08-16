@@ -15,6 +15,18 @@ const BUBBLES = [
   { id: 10, text: "Hosting super cepat", top: "40%" },
   { id: 11, text: "Desain responsif mobile", top: "60%" },
   { id: 12, text: "Manajemen stok otomatis", top: "80%" },
+  { id: 13, text: "Kecepatan server maksimal", top: "18%" },
+  { id: 14, text: "Desain UI/UX eksklusif", top: "28%" },
+  { id: 15, text: "Skalabilitas tanpa batas", top: "38%" },
+  { id: 16, text: "Dukungan pelanggan 24/7", top: "48%" },
+  { id: 17, text: "Website anti-down", top: "58%" },
+  { id: 18, text: "Sistem POS pintar", top: "68%" },
+  { id: 19, text: "Aplikasi kasir online", top: "78%" },
+  { id: 20, text: "Integrasi payment gateway", top: "88%" },
+  { id: 21, text: "Custom domain & SSL aman", top: "22%" },
+  { id: 22, text: "Pengembangan aplikasi custom", top: "32%" },
+  { id: 23, text: "Solusi e-commerce lengkap", top: "52%" },
+  { id: 24, text: "Analitik pengunjung real-time", top: "72%" },
 ];
 
 export default function FloatingBubbles() {
