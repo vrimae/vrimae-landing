@@ -76,9 +76,7 @@ export default function Layout() {
                       gap: '0.5rem', 
                       padding: '1rem', 
                       borderRadius: '1rem',
-                      background: 'var(--color-surface)',
-                      backdropFilter: 'blur(20px)',
-                      WebkitBackdropFilter: 'blur(20px)',
+                      background: '#ffffff',
                       border: '1px solid var(--color-border)',
                       boxShadow: 'var(--glass-shadow)',
                       zIndex: 200
@@ -120,15 +118,13 @@ export default function Layout() {
                 top: '100%',
                 left: 0,
                 right: 0,
-                background: 'var(--color-surface)',
+                background: '#ffffff',
                 padding: '1.5rem',
                 borderBottom: '1px solid var(--color-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1rem',
                 boxShadow: 'var(--glass-shadow)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
                 zIndex: 100
               }}
             >
