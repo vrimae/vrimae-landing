@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Star } from 'lucide-react';
 import './FloatingBubbles.css';
 
 const BUBBLES = [
@@ -69,7 +70,8 @@ export default function FloatingBubbles() {
               y: { duration: duration * 0.6, repeat: Infinity, ease: "easeInOut", delay: delay } // y-axis bisa easeInOut
             }}
           >
-            {bubble.text}
+            <Star className="icon-small" />
+            <span>{bubble.text}</span>
           </motion.div>
         );
       })}
