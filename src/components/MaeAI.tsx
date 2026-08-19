@@ -1,17 +1,50 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, X, Send } from 'lucide-react';
+import { X, Send } from 'lucide-react';
 import './MaeAI.css';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function MaeAI() {
   const [isOpen, setIsOpen] = useState(false);
   const { language } = useLanguage();
+  
+  const [tapCount, setTapCount] = useState(0);
+  const [isAngry, setIsAngry] = useState(false);
+  const tapTimeoutRef = useRef<number | null>(null);
+
+  const handleMaeClick = () => {
+    if (isAngry) return; // if she's already angry, ignore taps
+
+    const newTapCount = tapCount + 1;
+    setTapCount(newTapCount);
+
+    if (tapTimeoutRef.current) {
+      window.clearTimeout(tapTimeoutRef.current);
+    }
+
+    if (newTapCount >= 3) {
+      setIsAngry(true);
+      setIsOpen(false);
+      // Calm down after 5 seconds
+      setTimeout(() => {
+        setIsAngry(false);
+        setTapCount(0);
+      }, 5000);
+    } else {
+      // Toggle chat if not angry
+      setIsOpen(!isOpen);
+      
+      // Reset tap count if they don't tap again within 2 seconds
+      tapTimeoutRef.current = window.setTimeout(() => {
+        setTapCount(0);
+      }, 2000);
+    }
+  };
 
   return (
     <div className="mae-ai-container">
       <AnimatePresence>
-        {isOpen && (
+        {isOpen && !isAngry && (
           <motion.div 
             className="mae-chat-window"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -22,7 +55,10 @@ export default function MaeAI() {
             <div className="mae-header">
               <div className="mae-header-info">
                 <div className="mae-avatar-small">
-                  <div className="mae-orb-small"></div>
+                  <div className="mae-character" style={{ width: 36, height: 36 }}>
+                    <div className="mae-eye left" style={{ width: 5, height: 5 }}></div>
+                    <div className="mae-eye right" style={{ width: 5, height: 5 }}></div>
+                  </div>
                 </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600 }}>Mae</h3>
@@ -31,7 +67,7 @@ export default function MaeAI() {
                   </p>
                 </div>
               </div>
-              <button className="mae-close-btn" onClick={() => setIsOpen(false)}>
+              <button className="mae-close-btn" onClick={() => { setIsOpen(false); setTapCount(0); }}>
                 <X size={20} />
               </button>
             </div>
@@ -61,12 +97,13 @@ export default function MaeAI() {
       </AnimatePresence>
 
       <button 
-        className={`mae-trigger ${isOpen ? 'active' : ''}`}
-        onClick={() => setIsOpen(!isOpen)}
+        className={`mae-trigger ${isOpen ? 'active' : ''} ${isAngry ? 'angry-trigger' : ''}`}
+        onClick={handleMaeClick}
         aria-label="Chat with Mae AI"
       >
-        <div className="mae-orb">
-          <Sparkles className="mae-icon" size={24} />
+        <div className={`mae-character ${isAngry ? 'angry' : ''}`}>
+          <div className="mae-eye left"></div>
+          <div className="mae-eye right"></div>
         </div>
       </button>
     </div>

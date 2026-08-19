@@ -15,46 +15,65 @@
   padding: 0;
   outline: none;
   border-radius: 50%;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.mae-trigger:hover, .mae-trigger.active {
+.mae-trigger:hover:not(.angry-trigger) {
   transform: scale(1.05);
 }
 
-.mae-orb {
+.mae-character {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
-  background-size: 400% 400%;
-  animation: maeColorful 8s ease infinite;
+  background: var(--color-primary);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 85, 255, 0.3);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.mae-orb::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+.mae-eye {
+  width: 8px;
+  height: 8px;
+  background: white;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent);
+  transition: all 0.2s ease;
 }
 
-@keyframes maeColorful {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Angry State */
+.mae-character.angry {
+  background: #ff1100;
+  box-shadow: 0 10px 25px rgba(255, 17, 0, 0.4);
+  animation: shake 0.4s infinite;
 }
 
-.mae-icon {
-  color: white;
-  z-index: 1;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+.mae-character.angry .mae-eye {
+  border-radius: 2px;
+  height: 4px;
+  width: 14px;
+  background: #ffffff;
+}
+
+.mae-character.angry .mae-eye.left {
+  transform: rotate(35deg) translateY(2px);
+}
+
+.mae-character.angry .mae-eye.right {
+  transform: rotate(-35deg) translateY(2px);
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  20% { transform: translate(-2px, 0px) rotate(1deg); }
+  40% { transform: translate(2px, -1px) rotate(-1deg); }
+  60% { transform: translate(-2px, 1px) rotate(0deg); }
+  80% { transform: translate(1px, -1px) rotate(1deg); }
+  100% { transform: translate(1px, 1px) rotate(0deg); }
 }
 
 .mae-chat-window {
