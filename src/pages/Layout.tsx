@@ -41,6 +41,7 @@ export default function Layout() {
             <Link to="/">{t('navbar.home')}</Link>
             <Link to="/services">{t('navbar.services')}</Link>
             <Link to="/process">{t('navbar.process')}</Link>
+            <Link to="/mae-ai">Mae AI</Link>
             <Link to="/contact">{t('navbar.contact')}</Link>
           </div>
           <div className="nav-actions" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
