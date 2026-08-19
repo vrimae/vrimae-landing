@@ -1,10 +1,11 @@
-import { Zap, HeartHandshake, Shield } from 'lucide-react';
+import { ArrowRight, Star, MessageCircle, Zap, HeartHandshake, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ReviewSection from '../components/ReviewSection';
 import DomainSearch from '../components/DomainSearch';
 import VisualGallery from '../components/VisualGallery';
 import Wix3DShowcase from '../components/Wix3DShowcase';
+import FloatingBubbles from '../components/FloatingBubbles';
 import MaeHero from '../components/MaeHero';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -30,7 +31,34 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <MaeHero />
+      <section className="hero" style={{ paddingTop: 'var(--space-xl)', paddingBottom: 'var(--space-lg)' }}>
+        <div className="hero-background">
+          <FloatingBubbles />
+        </div>
+        <motion.div 
+          className="hero-content"
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+        >
+          <motion.div className="badge" variants={fadeInUp}>
+            <Star className="icon-small" />
+            <span>{t('hero.badge')}</span>
+          </motion.div>
+          <motion.h1 className="hero-title" variants={fadeInUp}>
+            {t('hero.title_1')} <br />
+            <span className="text-gradient">{t('hero.title_2')}</span>
+          </motion.h1>
+          <motion.p className="hero-subtitle" variants={fadeInUp} dangerouslySetInnerHTML={{ __html: t('hero.subtitle') }} />
+          <motion.div className="hero-cta" variants={fadeInUp}>
+            <Link to="/contact" className="btn btn-primary btn-large group">
+              <MessageCircle className="icon-medium" />
+              {t('hero.consultation')}
+              <ArrowRight className="icon-arrow group-hover" />
+            </Link>
+          </motion.div>
+        </motion.div>
+      </section>
 
       <Wix3DShowcase />
 
@@ -115,6 +143,9 @@ export default function Home() {
 
       {/* Domain Search Section */}
       <DomainSearch />
+
+      {/* Mae AI Section */}
+      <MaeHero />
 
       {/* Visual Gallery Section */}
       <VisualGallery />
