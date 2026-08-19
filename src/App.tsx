@@ -5,7 +5,6 @@ import Services from './pages/Services';
 import Process from './pages/Process';
 import Contact from './pages/Contact';
 import AiMae from './components/AiMae';
-import MaeAIPage from './pages/MaeAIPage';
 
 function App() {
   return (
@@ -16,7 +15,6 @@ function App() {
           <Route path="services" element={<Services />} />
           <Route path="process" element={<Process />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="mae-ai" element={<MaeAIPage />} />
         </Route>
       </Routes>
       <AiMae />
