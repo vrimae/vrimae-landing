@@ -4,6 +4,7 @@ import Logo from '../components/Logo';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, MessageCircle, Menu, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import MaeAI from '../components/MaeAI';
 
 export default function Layout() {
   const { t, language, setLanguage } = useLanguage();
@@ -213,6 +214,9 @@ export default function Layout() {
 
         </div>
       </footer>
+
+      {/* Mae AI Assistant */}
+      <MaeAI />
     </div>
   );
 }
