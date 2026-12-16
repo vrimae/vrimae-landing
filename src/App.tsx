@@ -1,14 +1,14 @@
 import { Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Layout from './pages/Layout';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Process from './pages/Process';
 import Contact from './pages/Contact';
-import AiMae from './components/AiMae';
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
@@ -17,8 +17,7 @@ function App() {
           <Route path="contact" element={<Contact />} />
         </Route>
       </Routes>
-      <AiMae />
-    </>
+    </MotionConfig>
   );
 }
 

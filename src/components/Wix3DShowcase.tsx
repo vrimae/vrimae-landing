@@ -65,7 +65,7 @@ export default function Wix3DShowcase() {
                       )}
                     </div>
                     {isCenter && (
-                      <h1 className="wix-giant-text">INGENIOX</h1>
+                      <span className="wix-giant-text" aria-hidden="true">INGENIOX</span>
                     )}
                   </div>
                 </motion.div>

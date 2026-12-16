@@ -1,7 +1,6 @@
 .floating-bubbles-container {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -14,25 +13,25 @@
 
 .floating-bubble {
   position: absolute;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
-  pointer-events: auto;
-  transition: transform 0.3s ease;
+  pointer-events: none;
   will-change: transform;
-}
-
-.floating-bubble:hover {
-  transform: scale(1.05) !important;
-  z-index: 10;
 }
 
 @media (max-width: 1024px) {
   .floating-bubbles-container {
-    display: none; /* Hide on smaller screens to prevent clutter */
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-bubbles-container {
+    display: none;
   }
 }

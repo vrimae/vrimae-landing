@@ -20,16 +20,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = (path: string): string => {
     const keys = path.split('.');
-    let current: any = translations[language];
-    
+    let current: unknown = translations[language];
+
     for (const key of keys) {
-      if (current[key] === undefined) {
+      if (typeof current !== 'object' || current === null || !(key in current)) {
         console.warn(`Translation key not found: ${path}`);
         return path;
       }
-      current = current[key];
+      current = (current as Record<string, unknown>)[key];
     }
-    
+
     return current as string;
   };
 

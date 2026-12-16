@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Send, User, MessageCircle } from 'lucide-react';
-
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface Review {
@@ -14,8 +13,8 @@ interface Review {
 }
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } }
 };
 
 export default function ReviewSection() {
@@ -32,7 +31,6 @@ export default function ReviewSection() {
   }, []);
 
   const fetchReviews = async () => {
-    // Gunakan data dummy agar website tidak crash jika Supabase belum disetting
     const dummyReviews = [
       { id: 1, name: 'Budi Santoso', role: 'CEO PT Jaya', text: 'Pelayanan sangat cepat dan memuaskan. Website kami jadi jauh lebih bagus!', rating: 5 },
       { id: 2, name: 'Siti Aminah', role: 'Pemilik Toko Online', text: 'Sangat direkomendasikan. Timnya ramah dan responsif.', rating: 5 },
@@ -42,35 +40,29 @@ export default function ReviewSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newName || !newText) return;
-    
+    if (!newName.trim() || !newText.trim()) return;
+
     setIsSubmitting(true);
-    
-    const newReview = {
-      name: newName,
-      role: newRole || t('reviews.default_role'),
-      text: newText,
+
+    const savedReview: Review = {
+      id: Date.now(),
+      name: newName.trim(),
+      role: newRole.trim() || t('reviews.default_role'),
+      text: newText.trim(),
       rating: newRating
     };
 
-    const savedReview = {
-      id: Date.now(),
-      ...newReview
-    };
-
-    setReviews([savedReview, ...reviews]);
+    setReviews((prev) => [savedReview, ...prev]);
     setNewName('');
     setNewRole('');
     setNewText('');
     setNewRating(5);
-    
     setIsSubmitting(false);
   };
 
   return (
-    <motion.section 
+    <motion.section
       className="features"
-      style={{ paddingTop: 'var(--space-xl)', paddingBottom: 'var(--space-xl)' }}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
@@ -81,112 +73,125 @@ export default function ReviewSection() {
         <p>{t('reviews.desc')}</p>
       </div>
 
-      <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem', padding: '0 1rem' }}>
-        
+      <div className="reviews-layout">
         {/* Form Add Review */}
-        <motion.div 
-          style={{
-            background: 'var(--color-surface)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            border: '1px solid var(--color-border)',
-            borderRadius: '1rem',
-            padding: '2rem',
-            boxShadow: 'var(--glass-shadow)',
-          }}
-          variants={fadeInUp}
-        >
-          <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <MessageCircle size={24} className="text-gradient" />
-            {t('reviews.form_title')}
+        <motion.div className="review-form-card" variants={fadeInUp}>
+          <h3 className="review-form-title">
+            <MessageCircle size={22} className="text-gradient" aria-hidden="true" />
+            <span>{t('reviews.form_title')}</span>
           </h3>
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <input 
-              type="text" 
-              placeholder={t('reviews.name_placeholder')} 
-              value={newName} 
-              onChange={(e) => setNewName(e.target.value)} 
-              required
-              style={{ padding: '0.8rem', borderRadius: '0.5rem', border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)' }}
-            />
-            <input 
-              type="text" 
-              placeholder={t('reviews.role_placeholder')} 
-              value={newRole} 
-              onChange={(e) => setNewRole(e.target.value)} 
-              style={{ padding: '0.8rem', borderRadius: '0.5rem', border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)' }}
-            />
-            
-            <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', margin: '0.5rem 0' }}>
-              <span style={{ marginRight: '0.5rem', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>{t('reviews.rating_label')}</span>
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star 
-                  key={star} 
-                  size={20} 
-                  onClick={() => setNewRating(star)}
-                  style={{ cursor: 'pointer', color: star <= newRating ? 'var(--color-accent)' : 'var(--color-border)', fill: star <= newRating ? 'var(--color-accent)' : 'none' }}
-                />
-              ))}
+
+          <form onSubmit={handleSubmit} className="review-form">
+            <div>
+              <label htmlFor="review-name" className="sr-only">{t('reviews.name_placeholder')}</label>
+              <input
+                id="review-name"
+                type="text"
+                placeholder={t('reviews.name_placeholder')}
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                required
+                className="form-input"
+              />
             </div>
 
-            <textarea 
-              placeholder={t('reviews.text_placeholder')} 
-              value={newText} 
-              onChange={(e) => setNewText(e.target.value)} 
-              required
-              rows={4}
-              style={{ padding: '0.8rem', borderRadius: '0.5rem', border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', resize: 'vertical' }}
-            />
-            <button 
-              type="submit" 
-              className="btn btn-primary" 
+            <div>
+              <label htmlFor="review-role" className="sr-only">{t('reviews.role_placeholder')}</label>
+              <input
+                id="review-role"
+                type="text"
+                placeholder={t('reviews.role_placeholder')}
+                value={newRole}
+                onChange={(e) => setNewRole(e.target.value)}
+                className="form-input"
+              />
+            </div>
+
+            <div className="rating-row">
+              <span className="rating-label">{t('reviews.rating_label')}</span>
+              <div className="rating-stars" role="group" aria-label={t('reviews.rating_label')}>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    className="rating-star-btn"
+                    onClick={() => setNewRating(star)}
+                    aria-label={`${star} bintang`}
+                    aria-pressed={star <= newRating}
+                  >
+                    <Star
+                      size={20}
+                      style={{
+                        color: star <= newRating ? 'var(--color-accent)' : 'var(--color-border-strong)',
+                        fill: star <= newRating ? 'var(--color-accent)' : 'none',
+                      }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="review-text" className="sr-only">{t('reviews.text_placeholder')}</label>
+              <textarea
+                id="review-text"
+                placeholder={t('reviews.text_placeholder')}
+                value={newText}
+                onChange={(e) => setNewText(e.target.value)}
+                required
+                rows={4}
+                className="form-input form-textarea"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary"
               disabled={isSubmitting}
-              style={{ marginTop: '0.5rem', display: 'flex', justifyContent: 'center', gap: '0.5rem' }}
             >
-              {isSubmitting ? t('reviews.submitting') : <>{t('reviews.submit')} <Send size={18} /></>}
+              {isSubmitting ? t('reviews.submitting') : <>{t('reviews.submit')} <Send size={18} aria-hidden="true" /></>}
             </button>
           </form>
         </motion.div>
 
         {/* List Reviews */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxHeight: '500px', overflowY: 'auto', paddingRight: '0.5rem' }} className="review-list-container">
+        <div className="review-list-container">
           <AnimatePresence>
             {reviews.map((r) => (
-              <motion.div 
+              <motion.div
                 key={r.id}
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                style={{
-                  background: 'var(--color-surface)',
-                  backdropFilter: 'blur(10px)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '1rem',
-                  padding: '1.5rem',
-                }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="review-item-card"
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
+                <div className="review-item-header">
+                  <div className="review-item-author">
+                    <div className="review-item-avatar" aria-hidden="true">
                       <User size={20} />
                     </div>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: '1rem', color: 'var(--color-text)' }}>{r.name}</h4>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{r.role}</span>
+                      <h4>{r.name}</h4>
+                      <span>{r.role}</span>
                     </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.1rem' }}>
+                  <div className="review-item-stars" aria-label={`${r.rating} dari 5 bintang`}>
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} color={i < r.rating ? '#eab308' : '#52525b'} fill={i < r.rating ? '#eab308' : 'none'} />
+                      <Star
+                        key={i}
+                        size={15}
+                        color={i < r.rating ? 'var(--color-accent)' : '#cbd5e1'}
+                        fill={i < r.rating ? 'var(--color-accent)' : 'none'}
+                      />
                     ))}
                   </div>
                 </div>
-                <p style={{ fontSize: '0.95rem', lineHeight: '1.6', margin: 0, color: 'var(--color-text-muted)' }}>"{r.text}"</p>
+                <p className="review-item-quote">"{r.text}"</p>
               </motion.div>
             ))}
           </AnimatePresence>
           {reviews.length === 0 && (
-            <div style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginTop: '2rem' }}>
+            <div style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '2rem 0' }}>
               {t('reviews.empty')}
             </div>
           )}

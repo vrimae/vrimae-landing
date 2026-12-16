@@ -90,8 +90,8 @@ export default function VisualGallery() {
               <div className="gallery-card-image">
                 <img src={item.image} alt={item.title} loading="lazy" />
                 <div className="gallery-card-overlay">
-                  <a href="#" className="gallery-card-link">
-                    <ExternalLink size={24} />
+                  <a href="#portfolio" className="gallery-card-link" aria-label={`Lihat ${item.title}`}>
+                    <ExternalLink size={22} aria-hidden="true" />
                   </a>
                 </div>
               </div>
